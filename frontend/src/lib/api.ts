@@ -637,3 +637,133 @@ export async function listResumes(
     };
   }
 }
+
+// =============================================================================
+// Multi-Version Resume Intelligence API Endpoints (Module 10 / Phase 7)
+// =============================================================================
+
+export async function generateRoleVersion(
+  payload: {
+    target_role: string;
+    title?: string;
+    job_description_id?: string;
+    raw_jd_text?: string;
+    master_resume_id?: string;
+  },
+  token: string
+): Promise<{ success: boolean; data?: any; error?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/versions/generate`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(payload),
+    });
+    const result = await res.json();
+    if (!res.ok) {
+      return { success: false, error: result.detail || "Failed to generate role version." };
+    }
+    return { success: true, data: result };
+  } catch (err: any) {
+    return { success: false, error: err.message || "Network error generating version." };
+  }
+}
+
+export async function compareVersions(
+  payload: {
+    job_description_id?: string;
+    raw_jd_text?: string;
+    resume_ids?: string[];
+    fit_threshold?: number;
+  },
+  token: string
+): Promise<{ success: boolean; data?: any; error?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/versions/compare`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(payload),
+    });
+    const result = await res.json();
+    if (!res.ok) {
+      return { success: false, error: result.detail || "Failed to compare versions." };
+    }
+    return { success: true, data: result };
+  } catch (err: any) {
+    return { success: false, error: err.message || "Network error comparing versions." };
+  }
+}
+
+export async function checkVersionsConsistency(
+  resumeIds: string[] | undefined,
+  token: string
+): Promise<{ success: boolean; data?: any; error?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/versions/consistency-check`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ resume_ids: resumeIds }),
+    });
+    const result = await res.json();
+    if (!res.ok) {
+      return { success: false, error: result.detail || "Consistency check failed." };
+    }
+    return { success: true, data: result };
+  } catch (err: any) {
+    return { success: false, error: err.message || "Network error during consistency check." };
+  }
+}
+
+export async function getResumeHistory(
+  resumeId: string,
+  token: string
+): Promise<{ success: boolean; data?: any; error?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/versions/${resumeId}/history`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const result = await res.json();
+    if (!res.ok) {
+      return { success: false, error: result.detail || "Failed to load version history." };
+    }
+    return { success: true, data: result };
+  } catch (err: any) {
+    return { success: false, error: err.message || "Network error loading version history." };
+  }
+}
+
+export async function diffVersions(
+  payload: {
+    left_resume_id: string;
+    right_resume_id?: string;
+    left_version_number?: number;
+    right_version_number?: number;
+  },
+  token: string
+): Promise<{ success: boolean; data?: any; error?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/versions/diff`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(payload),
+    });
+    const result = await res.json();
+    if (!res.ok) {
+      return { success: false, error: result.detail || "Failed to diff versions." };
+    }
+    return { success: true, data: result };
+  } catch (err: any) {
+    return { success: false, error: err.message || "Network error computing diff." };
+  }
+}

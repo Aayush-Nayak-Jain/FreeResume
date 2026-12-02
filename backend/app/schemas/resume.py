@@ -38,6 +38,7 @@ class ResumeVersionResponse(BaseModel):
     role_name: str
     structured_data: dict[str, Any]
     diff_summary: dict[str, Any] | None = None
+    created_at: datetime | None = None
 
 
 class ResumeResponse(BaseModel):

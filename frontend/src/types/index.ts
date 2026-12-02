@@ -440,3 +440,97 @@ export interface OptimizationApplyResponse {
   updated_structured_data: Record<string, any>;
   status: string;
 }
+
+// =============================================================================
+// Multi-Version Resume Intelligence Types (Module 10 / Phase 7)
+// =============================================================================
+
+export interface ConsistencyViolation {
+  resume_id?: string | null;
+  version_label: string;
+  field: "employer" | "employment_dates" | "education" | "skill_technology" | "certification";
+  master_value: string;
+  version_value: string;
+  severity: "critical" | "warning";
+  message: string;
+}
+
+export interface ConsistencyReport {
+  is_consistent: boolean;
+  checked_versions_count: number;
+  contradictions: ConsistencyViolation[];
+  verified_facts_summary: Record<string, number>;
+}
+
+export interface VersionMatchEntry {
+  resume_id: string;
+  title: string;
+  target_role?: string | null;
+  is_master: boolean;
+  version_number: number;
+  match_score: number;
+  required_skill_coverage_pct: number;
+  overall_skill_coverage_pct: number;
+  strong_matched_skills: string[];
+  partial_matched_skills: string[];
+  missing_skills: string[];
+  gap_closing_changes: string[];
+  is_good_fit: boolean;
+}
+
+export interface VersionCompareResponse {
+  target_job_title: string;
+  company?: string | null;
+  compared_count: number;
+  fit_threshold: number;
+  recommendation_action: "use_existing_version" | "create_new_version";
+  no_good_fit: boolean;
+  recommended_resume_id?: string | null;
+  recommended_title?: string | null;
+  recommended_match_score?: number | null;
+  recommendation_reason: string;
+  gap_closing_changes: string[];
+  versions: VersionMatchEntry[];
+}
+
+export interface VersionGenerateResponse {
+  resume: ResumeListResponse & { structured_data: Record<string, any> };
+  consistency_report: ConsistencyReport;
+  tailored_highlights: string[];
+  initial_match_score?: number | null;
+  initial_skill_coverage_pct?: number | null;
+}
+
+export interface ResumeVersionSnapshot {
+  id: string;
+  resume_id: string;
+  version_number: number;
+  role_name: string;
+  structured_data: Record<string, any>;
+  diff_summary?: Record<string, any> | null;
+  created_at?: string | null;
+}
+
+export interface ResumeHistoryResponse {
+  resume_id: string;
+  title: string;
+  target_role?: string | null;
+  current_version: number;
+  versions: ResumeVersionSnapshot[];
+}
+
+export interface VersionDiffResponse {
+  left_label: string;
+  right_label: string;
+  summary_changed: boolean;
+  left_summary: string;
+  right_summary: string;
+  added_skills: string[];
+  removed_skills: string[];
+  added_projects: string[];
+  removed_projects: string[];
+  experience_changes: string[];
+  section_order_changed: boolean;
+  left_section_order: string[];
+  right_section_order: string[];
+}

@@ -73,6 +73,19 @@ from app.schemas.user import (
     UserRegisterRequest,
     UserResponse,
 )
+from app.schemas.version_intelligence import (
+    ConsistencyCheckRequest,
+    ConsistencyReport,
+    ConsistencyViolation,
+    ResumeHistoryResponse,
+    VersionCompareRequest,
+    VersionCompareResponse,
+    VersionDiffRequest,
+    VersionDiffResponse,
+    VersionGenerateRequest,
+    VersionGenerateResponse,
+    VersionMatchEntry,
+)
 
 __all__ = [
     "UserRegisterRequest",
@@ -136,4 +149,15 @@ __all__ = [
     "OptimizationSummaryResponse",
     "ReorderingRecommendation",
     "SuggestionDecision",
+    "ConsistencyCheckRequest",
+    "ConsistencyReport",
+    "ConsistencyViolation",
+    "ResumeHistoryResponse",
+    "VersionCompareRequest",
+    "VersionCompareResponse",
+    "VersionDiffRequest",
+    "VersionDiffResponse",
+    "VersionGenerateRequest",
+    "VersionGenerateResponse",
+    "VersionMatchEntry",
 ]

@@ -2,6 +2,7 @@
 
 import uuid
 from collections.abc import Sequence
+from datetime import UTC, datetime
 
 from fastapi import HTTPException, status
 from sqlalchemy import select
@@ -118,10 +119,10 @@ class ResumeService:
 
     @staticmethod
     async def list_resumes(db: AsyncSession, user_id: uuid.UUID) -> list[ResumeListResponse]:
-        """Lists resumes strictly belonging to authenticated user (zero-trust IDOR defense)."""
+        """Lists active (non-soft-deleted) resumes strictly belonging to authenticated user."""
         stmt = (
             select(Resume)
-            .where(Resume.user_id == user_id)
+            .where(Resume.user_id == user_id, Resume.deleted_at.is_(None))
             .order_by(Resume.is_master.desc(), Resume.updated_at.desc())
         )
         result = await db.execute(stmt)
@@ -137,9 +138,13 @@ class ResumeService:
     async def get_resume_by_id(
         db: AsyncSession, resume_id: uuid.UUID, user_id: uuid.UUID
     ) -> Resume:
-        """Fetches a single resume with strict user ownership validation."""
+        """Fetches a single active resume with strict user ownership validation."""
         resume = await db.scalar(
-            select(Resume).where(Resume.id == resume_id, Resume.user_id == user_id)
+            select(Resume).where(
+                Resume.id == resume_id,
+                Resume.user_id == user_id,
+                Resume.deleted_at.is_(None),
+            )
         )
         if not resume:
             logger.warning(
@@ -195,11 +200,11 @@ class ResumeService:
 
     @staticmethod
     async def delete_resume(db: AsyncSession, resume_id: uuid.UUID, user_id: uuid.UUID) -> None:
-        """Deletes a resume and associated snapshots."""
+        """Soft-deletes a resume while preserving immutable version history."""
         resume = await ResumeService.get_resume_by_id(db, resume_id, user_id)
-        await db.delete(resume)
+        resume.deleted_at = datetime.now(UTC)
         await db.commit()
-        logger.info("Deleted resume [id=%s, user_id=%s]", resume_id, user_id)
+        logger.info("Soft-deleted resume [id=%s, user_id=%s]", resume_id, user_id)
 
     @staticmethod
     def to_response_dto(resume: Resume) -> ResumeResponse:

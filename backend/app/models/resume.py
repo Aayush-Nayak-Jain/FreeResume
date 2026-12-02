@@ -1,9 +1,21 @@
 """Resume and ResumeVersion ORM Models."""
 
 import uuid
+from datetime import datetime
 from typing import Any
 
-from sqlalchemy import JSON, BigInteger, Boolean, ForeignKey, Integer, String, Text, Uuid
+from sqlalchemy import (
+    JSON,
+    BigInteger,
+    Boolean,
+    DateTime,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    Uuid,
+    func,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, TimestampMixin
@@ -45,6 +57,12 @@ class Resume(Base, TimestampMixin):
         default="draft",
         nullable=False,
     )
+    deleted_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+        default=None,
+        index=True,
+    )
 
     # Relationships
     versions: Mapped[list["ResumeVersion"]] = relationship(
@@ -84,6 +102,11 @@ class ResumeVersion(Base):
     role_name: Mapped[str] = mapped_column(String(255), nullable=False)
     structured_data: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
     diff_summary: Mapped[dict[str, Any] | None] = mapped_column(JSON, default=dict, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False,
+    )
 
     # Relationship
     resume: Mapped["Resume"] = relationship("Resume", back_populates="versions")

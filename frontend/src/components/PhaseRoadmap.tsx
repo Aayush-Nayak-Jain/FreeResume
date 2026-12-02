@@ -61,6 +61,14 @@ export const PhaseRoadmap: React.FC = () => {
       deliverable: "Fact-grounded rewrites, skill surfacing, reordering & human approval gate",
       security: "AI Integrity Validator, zero hallucinated metrics, immutable version preservation",
     },
+    {
+      phase: 7,
+      title: "Multi-Version Intelligence",
+      duration: "2 Weeks",
+      status: "completed",
+      deliverable: "Role-specific versions from master profile, 3+ version comparison, closest-fit advisor & diffs",
+      security: "Immutable version history, soft-delete & restore, cross-version factual consistency & IDOR checks",
+    },
   ];
 
   return (
@@ -77,10 +85,10 @@ export const PhaseRoadmap: React.FC = () => {
         </div>
         <div className="flex items-center space-x-2 text-xs font-mono">
           <span className="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-            Phases 0–6 Completed
+            Phases 0–7 Completed
           </span>
           <span className="px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-            Phase 7 Next
+            Phase 8 Next
           </span>
         </div>
       </div>

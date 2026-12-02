@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sparkles, LogIn, UserPlus, LogOut, Shield, LayoutDashboard, Edit3, Home, Sun, Moon, Search, Wand2 } from "lucide-react";
+import { Sparkles, LogIn, UserPlus, LogOut, Shield, LayoutDashboard, Edit3, Home, Sun, Moon, Search, Wand2, GitBranch } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
 
@@ -19,6 +19,7 @@ export const Navbar: React.FC = () => {
     { href: "/jd-analyzer", label: "JD Analyzer", icon: Search },
     { href: "/evaluate", label: "AI Evaluation", icon: Sparkles },
     { href: "/optimize", label: "Optimize", icon: Wand2 },
+    { href: "/versions", label: "Versions", icon: GitBranch },
   ];
 
   return (

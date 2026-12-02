@@ -9,6 +9,7 @@ from app.api.v1.jobs import router as jobs_router
 from app.api.v1.optimizations import router as optimizations_router
 from app.api.v1.profile import router as profile_router
 from app.api.v1.resumes import router as resumes_router
+from app.api.v1.versions import router as versions_router
 
 api_v1_router = APIRouter(prefix="/api/v1")
 
@@ -20,3 +21,4 @@ api_v1_router.include_router(resumes_router)
 api_v1_router.include_router(jobs_router)
 api_v1_router.include_router(evaluations_router)
 api_v1_router.include_router(optimizations_router)
+api_v1_router.include_router(versions_router)

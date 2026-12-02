@@ -66,6 +66,7 @@ CREATE TABLE IF NOT EXISTS resumes (
     file_type VARCHAR(50),
     file_size_bytes BIGINT,
     status VARCHAR(50) NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'parsing', 'parsed', 'evaluated', 'optimized', 'error')),
+    deleted_at TIMESTAMPTZ,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -73,6 +74,7 @@ CREATE TABLE IF NOT EXISTS resumes (
 CREATE INDEX IF NOT EXISTS idx_resumes_user_id ON resumes(user_id);
 CREATE INDEX IF NOT EXISTS idx_resumes_is_master ON resumes(user_id, is_master);
 CREATE INDEX IF NOT EXISTS idx_resumes_parent ON resumes(parent_version_id);
+CREATE INDEX IF NOT EXISTS idx_resumes_deleted_at ON resumes(deleted_at);
 
 -- -----------------------------------------------------------------------------
 -- 4. Resume Versions & Revision History
