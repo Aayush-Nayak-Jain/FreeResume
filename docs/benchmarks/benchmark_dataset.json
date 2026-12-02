@@ -1,0 +1,158 @@
+{
+  "version": "1.0.0",
+  "description": "Labeled Benchmark Dataset for AI Resume Intelligence Evaluation (Section 10.3)",
+  "total_pairs": 15,
+  "pairs": [
+    {
+      "id": "BM-01",
+      "target_role": "Senior Python Backend Engineer",
+      "expected_match_tier": "Strong",
+      "expected_score_range": [80, 100],
+      "known_strong_skills": ["Python", "FastAPI", "PostgreSQL", "Docker", "Redis"],
+      "known_skill_gaps": [],
+      "resume_summary": "Senior Backend Engineer with 5+ years of experience building Python microservices with FastAPI and PostgreSQL.",
+      "jd_required_skills": ["Python", "FastAPI", "PostgreSQL", "Docker"]
+    },
+    {
+      "id": "BM-02",
+      "target_role": "Full-Stack Next.js Developer",
+      "expected_match_tier": "Strong",
+      "expected_score_range": [78, 95],
+      "known_strong_skills": ["TypeScript", "Next.js", "React", "Node.js", "Tailwind CSS"],
+      "known_skill_gaps": ["GraphQL"],
+      "resume_summary": "Frontend/Fullstack developer with 4 years building reactive web apps using Next.js and TypeScript.",
+      "jd_required_skills": ["TypeScript", "Next.js", "React", "Node.js"]
+    },
+    {
+      "id": "BM-03",
+      "target_role": "Machine Learning Engineer (NLP/LLM)",
+      "expected_match_tier": "Medium",
+      "expected_score_range": [55, 75],
+      "known_strong_skills": ["Python", "PyTorch", "NLP"],
+      "known_skill_gaps": ["LangChain", "Kubeflow", "pgvector"],
+      "resume_summary": "Data Scientist with strong statistical modeling and PyTorch experience, seeking transition to ML engineering.",
+      "jd_required_skills": ["Python", "PyTorch", "LangChain", "Kubeflow", "pgvector"]
+    },
+    {
+      "id": "BM-04",
+      "target_role": "Senior DevOps / SRE Engineer",
+      "expected_match_tier": "Medium",
+      "expected_score_range": [50, 70],
+      "known_strong_skills": ["Docker", "Linux", "CI/CD"],
+      "known_skill_gaps": ["Terraform", "Kubernetes", "Prometheus"],
+      "resume_summary": "System Administrator managing Linux servers and Jenkins pipelines for 3 years.",
+      "jd_required_skills": ["Kubernetes", "Terraform", "Docker", "AWS", "Prometheus"]
+    },
+    {
+      "id": "BM-05",
+      "target_role": "Senior Go Microservices Architect",
+      "expected_match_tier": "Weak",
+      "expected_score_range": [15, 45],
+      "known_strong_skills": [],
+      "known_skill_gaps": ["Go", "gRPC", "Kubernetes", "Distributed Systems"],
+      "resume_summary": "Junior Frontend Developer skilled in HTML, CSS, and basic JavaScript.",
+      "jd_required_skills": ["Go", "gRPC", "Kubernetes", "PostgreSQL"]
+    },
+    {
+      "id": "BM-06",
+      "target_role": "iOS Mobile Developer (Swift)",
+      "expected_match_tier": "Weak",
+      "expected_score_range": [10, 40],
+      "known_strong_skills": [],
+      "known_skill_gaps": ["Swift", "SwiftUI", "Xcode", "iOS SDK"],
+      "resume_summary": "Graphic designer with experience in Figma, Illustrator, and typography.",
+      "jd_required_skills": ["Swift", "SwiftUI", "Combine", "iOS SDK"]
+    },
+    {
+      "id": "BM-07",
+      "target_role": "Data Analyst (SQL / Tableau)",
+      "expected_match_tier": "Strong",
+      "expected_score_range": [80, 95],
+      "known_strong_skills": ["SQL", "Tableau", "Excel", "Python"],
+      "known_skill_gaps": ["PowerBI"],
+      "resume_summary": "Data Analyst with 3 years querying relational databases and presenting executive KPI dashboards in Tableau.",
+      "jd_required_skills": ["SQL", "Tableau", "Python", "Data Modeling"]
+    },
+    {
+      "id": "BM-08",
+      "target_role": "Cybersecurity Analyst (SOC/SIEM)",
+      "expected_match_tier": "Medium",
+      "expected_score_range": [50, 72],
+      "known_strong_skills": ["Network Security", "Linux", "Firewalls"],
+      "known_skill_gaps": ["Splunk", "Incident Response", "CISSP"],
+      "resume_summary": "Network Administrator with CCNA managing corporate LAN/WAN and perimeter firewalls.",
+      "jd_required_skills": ["Splunk", "SIEM", "Incident Response", "Network Security"]
+    },
+    {
+      "id": "BM-09",
+      "target_role": "Frontend React Engineer",
+      "expected_match_tier": "Strong",
+      "expected_score_range": [82, 98],
+      "known_strong_skills": ["React", "JavaScript", "HTML5", "CSS3", "Redux"],
+      "known_skill_gaps": ["Next.js"],
+      "resume_summary": "Frontend Specialist with 4 years building responsive single-page web applications with React and Redux.",
+      "jd_required_skills": ["React", "JavaScript", "CSS3", "REST APIs"]
+    },
+    {
+      "id": "BM-10",
+      "target_role": "Embedded C++ Systems Engineer",
+      "expected_match_tier": "Weak",
+      "expected_score_range": [10, 35],
+      "known_strong_skills": [],
+      "known_skill_gaps": ["C++", "RTOS", "Microcontrollers", "CAN Bus"],
+      "resume_summary": "Digital Marketing Specialist with SEO and Google Ads certification.",
+      "jd_required_skills": ["C++", "RTOS", "ARM Architecture", "Firmware"]
+    },
+    {
+      "id": "BM-11",
+      "target_role": "Cloud Database Administrator (PostgreSQL)",
+      "expected_match_tier": "Strong",
+      "expected_score_range": [85, 98],
+      "known_strong_skills": ["PostgreSQL", "SQL", "Database Replication", "Linux", "AWS RDS"],
+      "known_skill_gaps": [],
+      "resume_summary": "Senior DBA with 6 years configuring PostgreSQL HA clusters, replication, and query optimization.",
+      "jd_required_skills": ["PostgreSQL", "SQL", "Database Tuning", "AWS"]
+    },
+    {
+      "id": "BM-12",
+      "target_role": "Android Developer (Kotlin)",
+      "expected_match_tier": "Medium",
+      "expected_score_range": [55, 75],
+      "known_strong_skills": ["Java", "Android SDK"],
+      "known_skill_gaps": ["Kotlin", "Jetpack Compose", "Coroutines"],
+      "resume_summary": "Android Developer with 3 years building native apps in Java.",
+      "jd_required_skills": ["Kotlin", "Jetpack Compose", "Coroutines", "Android SDK"]
+    },
+    {
+      "id": "BM-13",
+      "target_role": "Senior QA Automation Engineer",
+      "expected_match_tier": "Strong",
+      "expected_score_range": [78, 92],
+      "known_strong_skills": ["Python", "Selenium", "Pytest", "CI/CD", "Git"],
+      "known_skill_gaps": ["Playwright"],
+      "resume_summary": "QA Lead automating web and API regression suites using Python, Selenium, and Pytest.",
+      "jd_required_skills": ["Python", "Selenium", "API Testing", "CI/CD"]
+    },
+    {
+      "id": "BM-14",
+      "target_role": "Staff Distributed Systems Engineer",
+      "expected_match_tier": "Medium",
+      "expected_score_range": [60, 75],
+      "known_strong_skills": ["Java", "Microservices", "Kafka"],
+      "known_skill_gaps": ["Raft Consensus", "Rust", "Multi-region Failover"],
+      "resume_summary": "Mid-level backend engineer working on event-driven Java Spring Boot microservices.",
+      "jd_required_skills": ["Distributed Systems", "Kafka", "Consensus Algorithms", "High Availability"]
+    },
+    {
+      "id": "BM-15",
+      "target_role": "Product Manager (Technical)",
+      "expected_match_tier": "Weak",
+      "expected_score_range": [20, 45],
+      "known_strong_skills": ["Communication"],
+      "known_skill_gaps": ["Roadmapping", "Product Strategy", "User Research", "Agile Leadership"],
+      "resume_summary": "Customer Support Representative handling tier-1 user tickets and product complaints.",
+      "jd_required_skills": ["Product Strategy", "Roadmapping", "Agile", "User Analytics"]
+    }
+  ]
+}
+

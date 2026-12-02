@@ -301,3 +301,339 @@ export async function deleteJobDescription(
 }
 
 
+
+// =============================================================================
+// AI Evaluation Engine API Endpoints (Module 6 / Phase 5)
+// =============================================================================
+
+export async function evaluateResume(
+  payload: any,
+  token: string
+): Promise<{ success: boolean; data?: any; error?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/evaluations/evaluate`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const result = await res.json();
+    if (!res.ok) {
+      return {
+        success: false,
+        error: result.detail || "AI Evaluation failed. Please try again.",
+      };
+    }
+
+    return { success: true, data: result };
+  } catch (err: any) {
+    return {
+      success: false,
+      error: err.message || "Network error while running AI evaluation.",
+    };
+  }
+}
+
+export async function listEvaluations(
+  token: string,
+  limit: number = 20,
+  offset: number = 0
+): Promise<{ success: boolean; data?: any[]; error?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/evaluations?limit=${limit}&offset=${offset}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    const result = await res.json();
+    if (!res.ok) {
+      return {
+        success: false,
+        error: result.detail || "Failed to fetch evaluations.",
+      };
+    }
+
+    return { success: true, data: result };
+  } catch (err: any) {
+    return {
+      success: false,
+      error: err.message || "Network error while fetching evaluations.",
+    };
+  }
+}
+
+export async function getEvaluation(
+  id: string,
+  token: string
+): Promise<{ success: boolean; data?: any; error?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/evaluations/${id}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    const result = await res.json();
+    if (!res.ok) {
+      return {
+        success: false,
+        error: result.detail || "Failed to fetch evaluation report.",
+      };
+    }
+
+    return { success: true, data: result };
+  } catch (err: any) {
+    return {
+      success: false,
+      error: err.message || "Network error while fetching evaluation report.",
+    };
+  }
+}
+
+export async function deleteEvaluation(
+  id: string,
+  token: string
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/evaluations/${id}`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    if (!res.ok && res.status !== 204) {
+      const result = await res.json();
+      return {
+        success: false,
+        error: result.detail || "Failed to delete evaluation report.",
+      };
+    }
+
+    return { success: true };
+  } catch (err: any) {
+    return {
+      success: false,
+      error: err.message || "Network error while deleting evaluation report.",
+    };
+  }
+}
+
+// =============================================================================
+// Resume Optimization API Endpoints (Module 7 / Phase 6)
+// =============================================================================
+
+export async function generateOptimizations(
+  payload: any,
+  token: string
+): Promise<{ success: boolean; data?: any; error?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/optimizations/generate`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const result = await res.json();
+    if (!res.ok) {
+      return {
+        success: false,
+        error: result.detail || "Failed to generate optimization suggestions.",
+      };
+    }
+
+    return { success: true, data: result };
+  } catch (err: any) {
+    return {
+      success: false,
+      error: err.message || "Network error while generating optimizations.",
+    };
+  }
+}
+
+export async function listOptimizations(
+  token: string,
+  limit: number = 20,
+  offset: number = 0
+): Promise<{ success: boolean; data?: any[]; error?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/optimizations?limit=${limit}&offset=${offset}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    const result = await res.json();
+    if (!res.ok) {
+      return {
+        success: false,
+        error: result.detail || "Failed to fetch optimization sessions.",
+      };
+    }
+
+    return { success: true, data: result };
+  } catch (err: any) {
+    return {
+      success: false,
+      error: err.message || "Network error while fetching optimization sessions.",
+    };
+  }
+}
+
+export async function getOptimization(
+  id: string,
+  token: string
+): Promise<{ success: boolean; data?: any; error?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/optimizations/${id}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    const result = await res.json();
+    if (!res.ok) {
+      return {
+        success: false,
+        error: result.detail || "Failed to fetch optimization session.",
+      };
+    }
+
+    return { success: true, data: result };
+  } catch (err: any) {
+    return {
+      success: false,
+      error: err.message || "Network error while fetching optimization session.",
+    };
+  }
+}
+
+export async function reviewOptimizations(
+  id: string,
+  decisions: Array<{ suggestion_id: string; decision: string; custom_text?: string }>,
+  token: string
+): Promise<{ success: boolean; data?: any; error?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/optimizations/${id}/review`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ decisions }),
+    });
+
+    const result = await res.json();
+    if (!res.ok) {
+      return {
+        success: false,
+        error: result.detail || "Failed to record review decisions.",
+      };
+    }
+
+    return { success: true, data: result };
+  } catch (err: any) {
+    return {
+      success: false,
+      error: err.message || "Network error while recording review decisions.",
+    };
+  }
+}
+
+export async function applyOptimizations(
+  id: string,
+  payload: {
+    approved_suggestion_ids?: string[];
+    custom_texts?: Record<string, string>;
+    create_new_resume?: boolean;
+    new_resume_title?: string;
+  },
+  token: string
+): Promise<{ success: boolean; data?: any; error?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/optimizations/${id}/apply`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const result = await res.json();
+    if (!res.ok) {
+      return {
+        success: false,
+        error: result.detail || "Failed to apply optimizations.",
+      };
+    }
+
+    return { success: true, data: result };
+  } catch (err: any) {
+    return {
+      success: false,
+      error: err.message || "Network error while applying optimizations.",
+    };
+  }
+}
+
+export async function deleteOptimization(
+  id: string,
+  token: string
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/optimizations/${id}`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    if (!res.ok && res.status !== 204) {
+      const result = await res.json();
+      return {
+        success: false,
+        error: result.detail || "Failed to delete optimization session.",
+      };
+    }
+
+    return { success: true };
+  } catch (err: any) {
+    return {
+      success: false,
+      error: err.message || "Network error while deleting optimization session.",
+    };
+  }
+}
+
+export async function listResumes(
+  token: string
+): Promise<{ success: boolean; data?: any[]; error?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/resumes`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    const result = await res.json();
+    if (!res.ok) {
+      return {
+        success: false,
+        error: result.detail || "Failed to list resumes.",
+      };
+    }
+    return { success: true, data: result };
+  } catch (err: any) {
+    return {
+      success: false,
+      error: err.message || "Network error while fetching resumes.",
+    };
+  }
+}

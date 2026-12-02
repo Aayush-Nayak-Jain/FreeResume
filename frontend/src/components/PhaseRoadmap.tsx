@@ -41,7 +41,7 @@ export const PhaseRoadmap: React.FC = () => {
       phase: 4,
       title: "Job Description Analysis",
       duration: "2 Weeks",
-      status: "in_progress",
+      status: "completed",
       deliverable: "Paste JD → categorized & weighted requirement extraction",
       security: "Prompt injection defense, untrusted text delimiters, input size limits",
     },
@@ -49,9 +49,17 @@ export const PhaseRoadmap: React.FC = () => {
       phase: 5,
       title: "AI Evaluation Engine",
       duration: "5 Weeks",
-      status: "pending",
+      status: "completed",
       deliverable: "Semantic + exact match, skill gaps, evidence quality & attention heatmap",
       security: "pgvector access isolation, AI circuit breaker, dual-mode fallback",
+    },
+    {
+      phase: 6,
+      title: "Resume Optimization",
+      duration: "2 Weeks",
+      status: "completed",
+      deliverable: "Fact-grounded rewrites, skill surfacing, reordering & human approval gate",
+      security: "AI Integrity Validator, zero hallucinated metrics, immutable version preservation",
     },
   ];
 
@@ -69,10 +77,10 @@ export const PhaseRoadmap: React.FC = () => {
         </div>
         <div className="flex items-center space-x-2 text-xs font-mono">
           <span className="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-            Phase 0 & 1 Completed
+            Phases 0–6 Completed
           </span>
           <span className="px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-            Phase 2 Next
+            Phase 7 Next
           </span>
         </div>
       </div>

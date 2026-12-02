@@ -116,6 +116,39 @@ class ParserService:
         )
 
     @classmethod
+    async def parse_text(cls, raw_text: str) -> ParsedResumeResponse:
+        """Parses raw text directly without requiring file bytes."""
+        start_time = time.perf_counter()
+        sections, detected_sections = SectionSegmenter.segment_document(raw_text)
+        structured_data = EntityExtractor.extract_structured_data(sections, raw_text)
+        elapsed_ms = round((time.perf_counter() - start_time) * 1000, 2)
+        dict_payload = structured_data.model_dump()
+        completeness_score = ResumeService.calculate_completeness(dict_payload)
+
+        metadata = ParserMetadata(
+            file_name="raw_text_input",
+            file_type="text",
+            file_size_bytes=len(raw_text.encode("utf-8")),
+            parsing_duration_ms=elapsed_ms,
+            detected_sections=detected_sections,
+            section_counts={
+                "experience": len(structured_data.experience),
+                "education": len(structured_data.education),
+                "skills": len(structured_data.skills),
+                "projects": len(structured_data.projects),
+                "certifications": len(structured_data.certifications),
+            },
+            confidence_score=75,
+        )
+
+        return ParsedResumeResponse(
+            raw_text=raw_text,
+            structured_data=structured_data,
+            metadata=metadata,
+            completeness_score=completeness_score,
+        )
+
+    @classmethod
     async def parse_and_create_resume(
         cls,
         db: AsyncSession,

@@ -213,3 +213,230 @@ export interface JobDescriptionSummaryResponse {
   updated_at: string;
 }
 
+
+// =============================================================================
+// AI Evaluation Engine Types (Module 6 / Phase 5)
+// =============================================================================
+
+export interface ScoreBreakdown {
+  job_match_score: number;
+  skills_score: number;
+  experience_score: number;
+  projects_score: number;
+  education_score: number;
+  semantic_similarity_score: number;
+  certifications_score: number;
+  evidence_quality_score: number;
+  achievement_strength_score: number;
+  completeness_score: number;
+  ats_compatibility_score: number;
+  weights_applied: { [key: string]: number };
+}
+
+export interface SkillMatchItem {
+  name: string;
+  category: string;
+  importance: "required" | "preferred" | "bonus";
+  match_status: "strong_match" | "partial_match" | "missing";
+  match_type: "exact" | "semantic" | "none";
+  confidence: number;
+  candidate_evidence?: string | null;
+  recommendation?: string | null;
+}
+
+export interface SkillGapSummary {
+  total_jd_skills: number;
+  strong_matches: number;
+  partial_matches: number;
+  missing_skills: number;
+  required_coverage_pct: number;
+  overall_coverage_pct: number;
+}
+
+export interface SkillGapAnalysis {
+  summary: SkillGapSummary;
+  skills: SkillMatchItem[];
+}
+
+export interface EvidenceItem {
+  skill_or_claim: string;
+  quality_level: "weak" | "better" | "strong";
+  context_found?: string | null;
+  has_action_verb: boolean;
+  has_metrics: boolean;
+  suggestion: string;
+}
+
+export interface EvidenceQualityAnalysis {
+  overall_score: number;
+  strong_count: number;
+  better_count: number;
+  weak_count: number;
+  items: EvidenceItem[];
+}
+
+export interface SectionAttention {
+  section: string;
+  salience_pct: number;
+  visual_bar: string;
+  factors: string[];
+}
+
+export interface AttentionHeatmap {
+  disclaimer: string;
+  sections: SectionAttention[];
+  top_focal_points: string[];
+}
+
+export interface EvaluationCreateRequest {
+  resume_id?: string | null;
+  job_description_id?: string | null;
+  raw_resume_text?: string | null;
+  structured_resume?: ParsedResumeStructuredData | null;
+  raw_jd_text?: string | null;
+  structured_jd?: CategorizedRequirements | null;
+  weights_config?: WeightsConfig | null;
+  save_evaluation?: boolean;
+}
+
+export interface EvaluationResponse {
+  id: string;
+  user_id: string;
+  resume_id?: string | null;
+  job_description_id?: string | null;
+  composite_score: number;
+  scores_breakdown: ScoreBreakdown;
+  skill_gap_analysis: SkillGapAnalysis;
+  evidence_quality_analysis: EvidenceQualityAnalysis;
+  attention_heatmap: AttentionHeatmap;
+  recommendations: string[];
+  explanation: string;
+  llm_provider: string;
+  llm_model?: string | null;
+  created_at: string;
+}
+
+export interface EvaluationSummaryResponse {
+  id: string;
+  user_id: string;
+  resume_id?: string | null;
+  resume_title?: string | null;
+  job_description_id?: string | null;
+  job_title?: string | null;
+  company?: string | null;
+  composite_score: number;
+  skills_score: number;
+  evidence_quality_score: number;
+  created_at: string;
+}
+
+// =============================================================================
+// Resume Optimization Types (Module 7 / Phase 6)
+// =============================================================================
+
+export type SuggestionType =
+  | "bullet_rewrite"
+  | "skill_surfacing"
+  | "summary_tailoring"
+  | "section_reorder"
+  | "evidence_prompt";
+
+export type SuggestionStatus = "pending" | "approved" | "rejected" | "applied";
+
+export interface IntegrityCheckResult {
+  is_grounded: boolean;
+  unverified_metrics: string[];
+  unverified_technologies: string[];
+  traceable_source?: string | null;
+  sanitized_or_rejected: boolean;
+  violation_reason?: string | null;
+}
+
+export interface OptimizationSuggestion {
+  id: string;
+  suggestion_type: SuggestionType;
+  target_section: string;
+  target_entry_index?: number | null;
+  target_bullet_index?: number | null;
+  title: string;
+  original_text?: string | null;
+  suggested_text?: string | null;
+  rationale: string;
+  source_evidence: string;
+  missing_evidence_prompt?: string | null;
+  impact_level: "high" | "medium" | "low";
+  status: SuggestionStatus;
+  user_edited_text?: string | null;
+  integrity: IntegrityCheckResult;
+}
+
+export interface ReorderingRecommendation {
+  current_section_order: string[];
+  recommended_section_order: string[];
+  rationale: string;
+  bullet_priority_hints: string[];
+}
+
+export interface IntegritySummaryReport {
+  all_suggestions_grounded: boolean;
+  total_suggestions: number;
+  verified_count: number;
+  hallucinations_blocked: number;
+  blocked_details: string[];
+  prompt_injection_detected: boolean;
+  human_approval_required: boolean;
+}
+
+export interface OptimizationResponse {
+  id: string;
+  user_id: string;
+  resume_id?: string | null;
+  job_description_id?: string | null;
+  evaluation_id?: string | null;
+  target_role: string;
+  original_snapshot: Record<string, any>;
+  suggestions: OptimizationSuggestion[];
+  reordering_plan: ReorderingRecommendation;
+  integrity_report: IntegritySummaryReport;
+  status: string;
+  applied_resume_version?: number | null;
+  llm_provider: string;
+  llm_model?: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OptimizationSummaryResponse {
+  id: string;
+  resume_id?: string | null;
+  job_description_id?: string | null;
+  target_role: string;
+  total_suggestions: number;
+  approved_count: number;
+  status: string;
+  applied_resume_version?: number | null;
+  llm_provider: string;
+  created_at: string;
+}
+
+export interface ResumeListResponse {
+  id: string;
+  title: string;
+  target_role?: string | null;
+  is_master: boolean;
+  version_number: number;
+  status: string;
+  completeness_score: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OptimizationApplyResponse {
+  optimization_id: string;
+  resume_id: string;
+  new_version_number: number;
+  applied_suggestion_ids: string[];
+  preserved_previous_version: number;
+  updated_structured_data: Record<string, any>;
+  status: string;
+}

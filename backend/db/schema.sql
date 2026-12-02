@@ -133,6 +133,31 @@ CREATE INDEX IF NOT EXISTS idx_evaluations_resume_id ON evaluations(resume_id);
 CREATE INDEX IF NOT EXISTS idx_evaluations_jd_id ON evaluations(job_description_id);
 
 -- -----------------------------------------------------------------------------
+-- 6b. Resume Optimization Sessions & Human Approval Gate (Module 7)
+-- -----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS resume_optimizations (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    resume_id UUID REFERENCES resumes(id) ON DELETE SET NULL,
+    job_description_id UUID REFERENCES job_descriptions(id) ON DELETE SET NULL,
+    evaluation_id UUID REFERENCES evaluations(id) ON DELETE SET NULL,
+    target_role VARCHAR(255) NOT NULL DEFAULT 'Target Role',
+    original_snapshot JSONB NOT NULL DEFAULT '{}'::jsonb,
+    suggestions JSONB NOT NULL DEFAULT '[]'::jsonb,
+    reordering_plan JSONB NOT NULL DEFAULT '{}'::jsonb,
+    integrity_report JSONB NOT NULL DEFAULT '{}'::jsonb,
+    status VARCHAR(50) NOT NULL DEFAULT 'pending_review' CHECK (status IN ('pending_review', 'partially_applied', 'applied', 'archived')),
+    applied_resume_version INT,
+    llm_provider VARCHAR(50) NOT NULL DEFAULT 'ollama',
+    llm_model VARCHAR(100),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_resume_optimizations_user_id ON resume_optimizations(user_id);
+CREATE INDEX IF NOT EXISTS idx_resume_optimizations_resume_id ON resume_optimizations(resume_id);
+
+-- -----------------------------------------------------------------------------
 -- 7. Semantic Vector Embeddings (pgvector)
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS embeddings (
