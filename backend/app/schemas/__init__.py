@@ -49,6 +49,11 @@ from app.schemas.parser import (
     ParsedWorkExperience,
     ParserMetadata,
 )
+from app.schemas.privacy import (
+    DataDeletionRequest,
+    DataDeletionResponse,
+    PrivacySummaryResponse,
+)
 from app.schemas.profile import (
     CandidateProfileResponse,
     CandidateProfileUpdateRequest,
@@ -160,4 +165,7 @@ __all__ = [
     "VersionGenerateRequest",
     "VersionGenerateResponse",
     "VersionMatchEntry",
+    "DataDeletionRequest",
+    "DataDeletionResponse",
+    "PrivacySummaryResponse",
 ]

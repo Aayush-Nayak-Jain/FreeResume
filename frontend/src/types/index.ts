@@ -534,3 +534,22 @@ export interface VersionDiffResponse {
   left_section_order: string[];
   right_section_order: string[];
 }
+
+// =============================================================================
+// Privacy & Security Hardening Types (Module 8 / Phase 8)
+// =============================================================================
+
+export interface PrivacySummaryResponse {
+  user_id: string;
+  email: string;
+  encryption_at_rest: string;
+  pii_log_redaction: boolean;
+  counts: Record<string, number>;
+}
+
+export interface DataDeletionResponse {
+  status: string;
+  deleted_counts: Record<string, number>;
+  audit_event_recorded: boolean;
+  deleted_at: string;
+}

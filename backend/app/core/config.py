@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     # Security & Auth
     secret_key: str = "default-insecure-secret-change-in-production"
     jwt_secret_key: str = "default-insecure-jwt-secret-change-in-production"
+    encryption_key: str = ""
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
     refresh_token_expire_days: int = 7

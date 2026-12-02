@@ -20,6 +20,7 @@ export const Navbar: React.FC = () => {
     { href: "/evaluate", label: "AI Evaluation", icon: Sparkles },
     { href: "/optimize", label: "Optimize", icon: Wand2 },
     { href: "/versions", label: "Versions", icon: GitBranch },
+    { href: "/privacy", label: "Privacy", icon: Shield },
   ];
 
   return (

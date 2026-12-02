@@ -47,7 +47,9 @@ class EvaluationService:
         resume_entity: Resume | None = None
 
         if request.resume_id:
-            query = select(Resume).where(Resume.id == request.resume_id)
+            query = select(Resume).where(
+                Resume.id == request.resume_id, Resume.deleted_at.is_(None)
+            )
             res = await db.execute(query)
             resume_entity = res.scalar_one_or_none()
 

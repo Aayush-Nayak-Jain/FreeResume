@@ -1,5 +1,6 @@
 """ORM Models Package."""
 
+from app.models.audit import AuditEvent
 from app.models.base import Base, TimestampMixin
 from app.models.candidate_profile import CandidateProfile
 from app.models.evaluation import Evaluation
@@ -11,6 +12,7 @@ from app.models.user import User
 __all__ = [
     "Base",
     "TimestampMixin",
+    "AuditEvent",
     "User",
     "CandidateProfile",
     "Resume",

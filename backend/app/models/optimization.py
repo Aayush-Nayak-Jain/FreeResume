@@ -6,6 +6,7 @@ from typing import Any
 from sqlalchemy import JSON, ForeignKey, Integer, String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from app.core.encryption import EncryptedJSON
 from app.models.base import Base, TimestampMixin
 
 
@@ -49,7 +50,7 @@ class ResumeOptimization(Base, TimestampMixin):
         default="Target Role",
     )
     original_snapshot: Mapped[dict[str, Any]] = mapped_column(
-        JSON,
+        EncryptedJSON,
         default=dict,
         nullable=False,
     )

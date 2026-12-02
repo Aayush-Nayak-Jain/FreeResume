@@ -3,9 +3,10 @@
 import uuid
 from typing import TYPE_CHECKING, Any
 
-from sqlalchemy import JSON, ForeignKey, String, Text, Uuid
+from sqlalchemy import JSON, ForeignKey, String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from app.core.encryption import EncryptedJSON, EncryptedText
 from app.models.base import Base, TimestampMixin
 
 if TYPE_CHECKING:
@@ -29,11 +30,17 @@ class CandidateProfile(Base, TimestampMixin):
         nullable=False,
     )
     headline: Mapped[str | None] = mapped_column(String(255), nullable=True)
-    summary: Mapped[str | None] = mapped_column(Text, nullable=True)
-    contact_info: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+    summary: Mapped[str | None] = mapped_column(EncryptedText, nullable=True)
+    contact_info: Mapped[dict[str, Any]] = mapped_column(
+        EncryptedJSON, default=dict, nullable=False
+    )
     skills: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
-    experience: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
-    education: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
+    experience: Mapped[list[dict[str, Any]]] = mapped_column(
+        EncryptedJSON, default=list, nullable=False
+    )
+    education: Mapped[list[dict[str, Any]]] = mapped_column(
+        EncryptedJSON, default=list, nullable=False
+    )
     projects: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
     certifications: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
     achievements: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)

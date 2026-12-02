@@ -8,6 +8,7 @@ Validates untrusted user uploads:
 """
 
 import io
+import re
 import zipfile
 
 from fastapi import HTTPException, status
@@ -25,7 +26,20 @@ ZIP_MAGIC_BYTES = b"PK\x03\x04"
 
 
 class DocumentValidator:
-    """Zero-trust upload validator protecting against MIME-spoofing and oversized files."""
+    """Zero-trust upload validator protecting against MIME-spoofing, path traversal, and oversized files."""
+
+    @staticmethod
+    def sanitize_filename(filename: str) -> str:
+        """Strips path traversal segments, null bytes, and unsafe characters from upload filenames."""
+        if not filename:
+            return "upload"
+        # Strip directory components (both POSIX and Windows separators)
+        base = filename.replace("\\", "/").split("/")[-1]
+        base = base.replace("\x00", "").strip()
+        # Reject or strip traversal dots
+        base = re.sub(r"[^A-Za-z0-9._-]", "_", base)
+        base = base.lstrip(".")
+        return base or "upload"
 
     @classmethod
     def validate_document(
@@ -45,14 +59,22 @@ class DocumentValidator:
             HTTPException: 400 if type is unsupported or signature is invalid.
             HTTPException: 413 if file payload exceeds max_size.
         """
-        # 1. Check filename & extension
-        if not filename or "." not in filename:
+        # 1. Check filename & extension (after stripping path traversal)
+        if not filename or ".." in filename or "/" in filename or "\\" in filename:
+            # Sanitize to basename; reject explicit traversal attempts
+            if filename and ("../" in filename or "..\\" in filename):
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="Invalid filename: path traversal characters are not permitted.",
+                )
+        safe_name = cls.sanitize_filename(filename)
+        if not safe_name or "." not in safe_name:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Invalid file: filename must include a valid extension (.pdf or .docx).",
             )
 
-        lower_name = filename.lower().strip()
+        lower_name = safe_name.lower().strip()
         ext = "." + lower_name.rsplit(".", 1)[-1]
         if ext not in ALLOWED_EXTENSIONS:
             raise HTTPException(

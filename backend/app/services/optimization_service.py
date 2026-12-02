@@ -611,7 +611,9 @@ class OptimizationService:
         resolved = structured_resume
 
         if resume_id:
-            resume_entity = await db.scalar(select(Resume).where(Resume.id == resume_id))
+            resume_entity = await db.scalar(
+                select(Resume).where(Resume.id == resume_id, Resume.deleted_at.is_(None))
+            )
             if not resume_entity:
                 raise HTTPException(
                     status_code=status.HTTP_404_NOT_FOUND,

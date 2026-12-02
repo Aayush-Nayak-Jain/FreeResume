@@ -13,6 +13,7 @@ os.environ["DATABASE_URL"] = "sqlite+aiosqlite:///:memory:"
 os.environ["SECRET_KEY"] = "test-secret-key-32-chars-minimum-length!!"
 os.environ["JWT_SECRET_KEY"] = "test-jwt-secret-key-32-chars-minimum!!"
 
+from app.core.rate_limiter import ai_rate_limiter, auth_rate_limiter, global_rate_limiter
 from app.db.session import get_db
 from app.main import app
 from app.models.base import Base
@@ -36,6 +37,9 @@ test_async_session_maker = async_sessionmaker(
 @pytest.fixture(autouse=True)
 async def setup_database() -> AsyncIterator[None]:
     """Creates all database tables before each test and drops them afterwards."""
+    auth_rate_limiter._requests.clear()
+    ai_rate_limiter._requests.clear()
+    global_rate_limiter._requests.clear()
     async with test_engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     yield

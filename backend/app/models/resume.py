@@ -12,12 +12,12 @@ from sqlalchemy import (
     ForeignKey,
     Integer,
     String,
-    Text,
     Uuid,
     func,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from app.core.encryption import EncryptedJSON, EncryptedText
 from app.models.base import Base, TimestampMixin
 
 
@@ -46,8 +46,10 @@ class Resume(Base, TimestampMixin):
         nullable=True,
     )
     version_number: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
-    raw_text: Mapped[str | None] = mapped_column(Text, nullable=True)
-    structured_data: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+    raw_text: Mapped[str | None] = mapped_column(EncryptedText, nullable=True)
+    structured_data: Mapped[dict[str, Any]] = mapped_column(
+        EncryptedJSON, default=dict, nullable=False
+    )
     file_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     file_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
     file_type: Mapped[str | None] = mapped_column(String(50), nullable=True)
@@ -100,7 +102,7 @@ class ResumeVersion(Base):
     )
     version_number: Mapped[int] = mapped_column(Integer, nullable=False)
     role_name: Mapped[str] = mapped_column(String(255), nullable=False)
-    structured_data: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+    structured_data: Mapped[dict[str, Any]] = mapped_column(EncryptedJSON, nullable=False)
     diff_summary: Mapped[dict[str, Any] | None] = mapped_column(JSON, default=dict, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),

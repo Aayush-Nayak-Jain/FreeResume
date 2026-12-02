@@ -767,3 +767,46 @@ export async function diffVersions(
     return { success: false, error: err.message || "Network error computing diff." };
   }
 }
+
+// =============================================================================
+// Privacy & Data Erasure API Endpoints (Module 8 / Phase 8)
+// =============================================================================
+
+export async function getPrivacySummary(
+  token: string
+): Promise<{ success: boolean; data?: any; error?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/users/me/privacy`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const result = await res.json();
+    if (!res.ok) {
+      return { success: false, error: result.detail || "Failed to fetch privacy summary." };
+    }
+    return { success: true, data: result };
+  } catch (err: any) {
+    return { success: false, error: err.message || "Network error fetching privacy summary." };
+  }
+}
+
+export async function deleteMyData(
+  token: string
+): Promise<{ success: boolean; data?: any; error?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/users/me`, {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ confirm_permanent_deletion: true }),
+    });
+    const result = await res.json();
+    if (!res.ok) {
+      return { success: false, error: result.detail || "Failed to delete user data." };
+    }
+    return { success: true, data: result };
+  } catch (err: any) {
+    return { success: false, error: err.message || "Network error deleting user data." };
+  }
+}

@@ -69,6 +69,14 @@ export const PhaseRoadmap: React.FC = () => {
       deliverable: "Role-specific versions from master profile, 3+ version comparison, closest-fit advisor & diffs",
       security: "Immutable version history, soft-delete & restore, cross-version factual consistency & IDOR checks",
     },
+    {
+      phase: 8,
+      title: "Security & Privacy Hardening",
+      duration: "2 Weeks",
+      status: "completed",
+      deliverable: "Fernet encryption at rest, GDPR Delete My Data flow, global rate limiting & PII log redaction",
+      security: "Full Section 9 checklist verified end-to-end (T8.1–T8.8), CSP/HSTS headers, path-traversal defense",
+    },
   ];
 
   return (
@@ -85,10 +93,10 @@ export const PhaseRoadmap: React.FC = () => {
         </div>
         <div className="flex items-center space-x-2 text-xs font-mono">
           <span className="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-            Phases 0–7 Completed
+            Phases 0–8 Completed
           </span>
           <span className="px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-            Phase 8 Next
+            Phase 9 Next
           </span>
         </div>
       </div>

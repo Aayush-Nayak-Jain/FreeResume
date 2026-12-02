@@ -14,6 +14,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from app.api.v1.router import api_v1_router
 from app.core.config import settings
 from app.core.logging import logger, setup_logging
+from app.core.rate_limiter import global_rate_limiter
 
 
 @asynccontextmanager
@@ -67,9 +68,35 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["X-XSS-Protection"] = "1; mode=block"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; frame-ancestors 'none'; object-src 'none'"
+        )
         if settings.app_env == "production":
             response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
         return response  # type: ignore[no-any-return]
+
+
+# -----------------------------------------------------------------------------
+# Global API Rate Limiting Middleware
+# -----------------------------------------------------------------------------
+class GlobalRateLimitMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request: Request, call_next) -> Response:
+        if request.url.path in ("/", "/api/v1/health", "/api/v1/health/ready"):
+            return await call_next(request)  # type: ignore[no-any-return]
+
+        client_ip = request.client.host if request.client else "127.0.0.1"
+        key = f"global_{client_ip}"
+        if not global_rate_limiter.is_allowed(
+            key, settings.rate_limit_global_per_minute, window_seconds=60
+        ):
+            retry_after = global_rate_limiter.get_retry_after(key, window_seconds=60)
+            return JSONResponse(
+                status_code=429,
+                content={"detail": "Global API rate limit exceeded. Please slow down."},
+                headers={"Retry-After": str(retry_after)},
+            )
+        return await call_next(request)  # type: ignore[no-any-return]
 
 
 # -----------------------------------------------------------------------------
@@ -99,6 +126,7 @@ class RequestCorrelationMiddleware(BaseHTTPMiddleware):
 
 
 app.add_middleware(SecurityHeadersMiddleware)
+app.add_middleware(GlobalRateLimitMiddleware)
 app.add_middleware(RequestCorrelationMiddleware)
 
 # -----------------------------------------------------------------------------
