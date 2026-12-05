@@ -1,8 +1,9 @@
 """Resume Management API Endpoints (Module 3)."""
 
 import uuid
+from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, File, Form, Response, UploadFile, status
+from fastapi import APIRouter, Body, Depends, File, Form, Query, Response, UploadFile, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_current_active_user
@@ -15,6 +16,7 @@ from app.schemas.resume import (
     ResumeResponse,
     ResumeUpdateRequest,
 )
+from app.services.export_service import ResumeExportService
 from app.services.parser_service import ParserService
 from app.services.resume_service import ResumeService
 
@@ -150,3 +152,73 @@ async def delete_resume(
     """Permanently deletes a resume and its revision versions with ownership check."""
     await ResumeService.delete_resume(db=db, resume_id=resume_id, user_id=current_user.id)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+def _render_export_response(
+    structured_data: dict[str, Any],
+    title: str,
+    export_format: Literal["pdf", "docx", "print"],
+) -> Response:
+    if export_format == "pdf":
+        content = ResumeExportService.export_pdf(structured_data)
+        fname = ResumeExportService.safe_download_filename(title, "pdf")
+        return Response(
+            content=content,
+            media_type="application/pdf",
+            headers={
+                "Content-Disposition": f'attachment; filename="{fname}"',
+                "X-Content-Type-Options": "nosniff",
+            },
+        )
+    if export_format == "docx":
+        content = ResumeExportService.export_docx(structured_data)
+        fname = ResumeExportService.safe_download_filename(title, "docx")
+        return Response(
+            content=content,
+            media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            headers={
+                "Content-Disposition": f'attachment; filename="{fname}"',
+                "X-Content-Type-Options": "nosniff",
+            },
+        )
+    html_out = ResumeExportService.export_print_html(structured_data)
+    return Response(
+        content=html_out,
+        media_type="text/html; charset=utf-8",
+        headers={"X-Content-Type-Options": "nosniff"},
+    )
+
+
+@router.get(
+    "/{resume_id}/export",
+    status_code=status.HTTP_200_OK,
+    summary="Export a saved resume as ATS-safe PDF, DOCX, or Print HTML",
+)
+async def export_resume(
+    resume_id: uuid.UUID,
+    format: Literal["pdf", "docx", "print"] = Query(default="pdf"),
+    current_user: User = Depends(get_current_active_user),
+    db: AsyncSession = Depends(get_db),
+) -> Response:
+    """Exports an owned resume into clean ATS-safe PDF, DOCX, or print HTML."""
+    resume = await ResumeService.get_resume_by_id(
+        db=db, resume_id=resume_id, user_id=current_user.id
+    )
+    return _render_export_response(resume.structured_data, resume.title, format)
+
+
+@router.post(
+    "/export-preview",
+    status_code=status.HTTP_200_OK,
+    summary="Export structured resume draft as ATS-safe PDF, DOCX, or Print HTML",
+)
+async def export_resume_preview(
+    format: Literal["pdf", "docx", "print"] = Query(default="pdf"),
+    payload: dict[str, Any] = Body(...),
+    current_user: User = Depends(get_current_active_user),
+) -> Response:
+    """Exports an in-progress structured resume payload from the Builder UI."""
+    title = str(payload.get("title") or "ats_resume")
+    raw_sd = payload.get("structured_data") if "structured_data" in payload else payload
+    structured_data: dict[str, Any] = dict(raw_sd) if isinstance(raw_sd, dict) else {}
+    return _render_export_response(structured_data, title, format)

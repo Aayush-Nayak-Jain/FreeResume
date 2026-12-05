@@ -2,17 +2,17 @@
 
 import React from "react";
 import Link from "next/link";
-import { 
-  Github, 
-  Linkedin, 
-  Twitter, 
-  ExternalLink, 
-  Code2, 
-  Heart, 
-  MessageSquare, 
-  Youtube, 
-  Shield, 
-  FileText, 
+import {
+  Github,
+  Linkedin,
+  Twitter,
+  ExternalLink,
+  Code2,
+  Heart,
+  MessageSquare,
+  Youtube,
+  Shield,
+  FileText,
   CheckCircle,
   Sun,
   Moon
@@ -38,7 +38,7 @@ export const Footer: React.FC = () => {
               </span>
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Engineered by Alex Rivera, Senior Full-Stack Engineer. Built with FastAPI, Next.js, and PostgreSQL pgvector to deliver zero-hallucination semantic resume matching.
+              Engineered by Aayush Nayak Jain, Full-Stack Engineer. Built with FastAPI, Next.js, and PostgreSQL pgvector to deliver zero-hallucination semantic resume matching.
             </p>
             <div className="flex items-center space-x-2 text-[11px] text-slate-500 font-mono">
               <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -82,7 +82,7 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <a 
+                <a
                   href="https://github.com/alexrivera/resume-intelligence"
                   target="_blank"
                   rel="noopener noreferrer"

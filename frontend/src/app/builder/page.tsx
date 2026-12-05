@@ -21,10 +21,12 @@ import {
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { ResumeUploadModal } from "../../components/ResumeUploadModal";
+import { exportResumePreview } from "../../lib/api";
 import { ParsedResumeResponse } from "../../types";
 
 export default function BuilderPage() {
-  const { user } = useAuth();
+  const { token, openAuthModal } = useAuth();
+  const [isExporting, setIsExporting] = useState(false);
   const [activeTab, setActiveTab] = useState<string>("experience");
   const [template, setTemplate] = useState<"classic" | "modern" | "executive">("classic");
   const [autoSaved, setAutoSaved] = useState(true);
@@ -295,6 +297,69 @@ export default function BuilderPage() {
 
   const completeness = 88;
 
+  const handleExport = async (format: "pdf" | "docx") => {
+    if (!token) {
+      openAuthModal("signin");
+      return;
+    }
+    setIsExporting(true);
+    const payload = {
+      title: resumeTitle,
+      structured_data: {
+        personal_info: {
+          full_name: personalInfo.fullName,
+          email: personalInfo.email,
+          phone: personalInfo.phone,
+          location: personalInfo.location,
+          linkedin_url: personalInfo.linkedin,
+          github_url: personalInfo.github,
+        },
+        summary,
+        experience: experiences.map((e) => ({
+          id: e.id,
+          company: e.company,
+          title: e.title,
+          location: e.location,
+          start_date: e.dates.split("-")[0]?.trim() || "",
+          end_date: e.dates.split("-")[1]?.trim() || "",
+          bullets: e.bullets,
+        })),
+        education: education.map((ed) => ({
+          id: ed.id,
+          institution: ed.institution,
+          degree: ed.degree,
+          start_date: ed.dates.split("-")[0]?.trim() || "",
+          end_date: ed.dates.split("-")[1]?.trim() || "",
+          grade: ed.grade,
+        })),
+        skills: skills.map((s) => ({
+          name: s.name,
+          category: s.category,
+          proficiency: s.proficiency,
+        })),
+        projects: projects.map((p) => ({
+          id: p.id,
+          title: p.title,
+          description: p.description,
+          technologies: p.technologies
+            ? p.technologies.split(",").map((t) => t.trim()).filter(Boolean)
+            : [],
+          bullets: [],
+        })),
+      },
+    };
+    const res = await exportResumePreview(format, payload, token);
+    setIsExporting(false);
+    if (res.success && res.blob) {
+      const url = URL.createObjectURL(res.blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${resumeTitle.toLowerCase().replace(/[^a-z0-9]+/g, "_")}.${format}`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  };
+
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Top Workspace Header */}
@@ -377,14 +442,25 @@ export default function BuilderPage() {
             <span className="hidden sm:inline">Upload & Parse</span>
           </button>
 
-          {/* Print/Download Button */}
-          <button
-            onClick={() => window.print()}
-            className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-white text-slate-900 text-xs font-semibold shadow-md transition-all"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Export ATS PDF</span>
-          </button>
+          {/* Export Buttons (Module 9) */}
+          <div className="flex items-center space-x-2">
+            <button
+              onClick={() => handleExport("pdf")}
+              disabled={isExporting}
+              className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-white text-slate-900 text-xs font-semibold shadow-md transition-all disabled:opacity-50"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">{isExporting ? "Exporting..." : "Export PDF"}</span>
+            </button>
+            <button
+              onClick={() => handleExport("docx")}
+              disabled={isExporting}
+              className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-white/10 text-xs font-semibold shadow-md transition-all disabled:opacity-50"
+            >
+              <Download className="w-3.5 h-3.5 text-emerald-400" />
+              <span className="hidden sm:inline">DOCX</span>
+            </button>
+          </div>
         </div>
       </div>
 

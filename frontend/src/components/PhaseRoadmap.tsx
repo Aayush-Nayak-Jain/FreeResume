@@ -77,6 +77,30 @@ export const PhaseRoadmap: React.FC = () => {
       deliverable: "Fernet encryption at rest, GDPR Delete My Data flow, global rate limiting & PII log redaction",
       security: "Full Section 9 checklist verified end-to-end (T8.1–T8.8), CSP/HSTS headers, path-traversal defense",
     },
+    {
+      phase: 9,
+      title: "Export",
+      duration: "1 Week",
+      status: "completed",
+      deliverable: "ATS-safe single-column PDF, DOCX, and Print HTML export with round-trip re-parse verification",
+      security: "Escaped fields, zero embedded executables, stripped PDF/DOCX metadata",
+    },
+    {
+      phase: 10,
+      title: "Free-Tier Deployment & CI/CD",
+      duration: "2 Weeks",
+      status: "completed",
+      deliverable: "Render Blueprint, Vercel Hobby config, GitHub Actions CI gates & live smoke-test workflow",
+      security: "HTTPS/HSTS, CORS allowlist, platform secret manager, security headers & disposable auth smoke test",
+    },
+    {
+      phase: 11,
+      title: "AI Benchmarking",
+      duration: "1 Week",
+      status: "completed",
+      deliverable: "15-pair labeled benchmark run, Precision@K, Ranking Consistency, Hallucination Rate & Parse Accuracy report",
+      security: "Synthetic/sample data only — zero third-party PII in benchmark fixtures or reports",
+    },
   ];
 
   return (
@@ -93,10 +117,10 @@ export const PhaseRoadmap: React.FC = () => {
         </div>
         <div className="flex items-center space-x-2 text-xs font-mono">
           <span className="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-            Phases 0–8 Completed
+            Phase 11 Benchmark Verified
           </span>
           <span className="px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-            Phase 9 Next
+            Phase 12 Next
           </span>
         </div>
       </div>

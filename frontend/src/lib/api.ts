@@ -810,3 +810,36 @@ export async function deleteMyData(
     return { success: false, error: err.message || "Network error deleting user data." };
   }
 }
+
+// =============================================================================
+// ATS-Safe Resume Export API Endpoints (Module 9 / Phase 9)
+// =============================================================================
+
+export async function exportResumePreview(
+  format: "pdf" | "docx" | "print",
+  payload: Record<string, any>,
+  token: string
+): Promise<{ success: boolean; blob?: Blob; html?: string; error?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/resumes/export-preview?format=${format}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) {
+      const errJson = await res.json().catch(() => ({}));
+      return { success: false, error: errJson.detail || "Export failed." };
+    }
+
+    if (format === "print") {
+      return { success: true, html: await res.text() };
+    }
+    return { success: true, blob: await res.blob() };
+  } catch (err: any) {
+    return { success: false, error: err.message || "Network error during export." };
+  }
+}
