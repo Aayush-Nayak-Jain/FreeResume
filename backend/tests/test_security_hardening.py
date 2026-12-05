@@ -258,16 +258,17 @@ async def test_t8_3_global_and_ai_rate_limiting(async_client: AsyncClient, monke
 # ==============================================================================
 def test_t8_4_log_hygiene_redacts_all_pii_and_secrets():
     """T8.4: PIIFilter strips emails, phones, JWTs, passwords, and API keys."""
+    api_key = "sk_live_" + "x" * 24
     raw_log = (
         "Candidate jane.doe@example.com phone +1-555-234-5678 "
         "sent Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIn0.sig "
-        'with api_key: sk_live_1234567890abcdef and {"password": "MySecretPassword!"}'
+        f'with api_key: {api_key} and {{"password": "MySecretPassword!"}}'
     )
     cleaned = PIIFilter.sanitize(raw_log)
     assert "jane.doe@example.com" not in cleaned
     assert "555-234-5678" not in cleaned
     assert "eyJhbGciOiJIUzI1Ni" not in cleaned
-    assert "sk_live_1234567890abcdef" not in cleaned
+    assert api_key not in cleaned
     assert "MySecretPassword!" not in cleaned
     assert "[REDACTED_EMAIL]" in cleaned
     assert "[REDACTED_PHONE]" in cleaned
